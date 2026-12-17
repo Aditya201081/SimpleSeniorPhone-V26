@@ -6,6 +6,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o "SimpleSeniorPhone-V2.6.zip" -d build_src
+      - run: |
+          python3 -c '
+          p = "build_src/SimpleSeniorPhoneV26/app/src/main/java/com/simplephone/launcher/MainActivity.kt"
+          t = open(p, encoding="utf-8").read()
+          t = t.replace("\"HH\nmm\"", "\"HH\\\\nmm\"").replace("\"hh\nmm\"", "\"hh\\\\nmm\"")
+          open(p, "w", encoding="utf-8").write(t)
+          '
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
