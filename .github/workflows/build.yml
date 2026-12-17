@@ -1,0 +1,20 @@
+name: Build V2.6 APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o "SimpleSeniorPhone-V2.6.zip" -d build_src
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: cd build_src/SimpleSeniorPhoneV26 && gradle assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimpleSeniorPhone-V26-APK
+          path: build_src/SimpleSeniorPhoneV26/app/build/outputs/apk/debug/app-debug.apk
